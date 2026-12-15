@@ -1,240 +1,214 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hermes RAG Studio | Djibo Hamidou</title>
-    <link rel="stylesheet" href="../style.css">
-    <script src="https://kit.fontawesome.com/5be5f8dfbc.js" crossorigin="anonymous"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hermes RAG Studio · Djibo Hamidou</title>
+  <meta name="description" content="Hermes RAG Studio : assistant conversationnel et documentaire 100 % local, architecture RAG avec LangChain JS, Ollama et LM Studio. Projet de Djibo Hamidou.">
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:title" content="Hermes RAG Studio · Djibo Hamidou">
+  <meta property="og:description" content="Interroger ses PDF avec un LLM, sans qu'aucune donnée ne quitte la machine.">
+  <meta property="og:image" content="https://hamidoudjibo.github.io/portfolio/assets/img/projets/mode-rag.webp">
+  <link rel="canonical" href="https://hamidoudjibo.github.io/portfolio/projets/hermes-rag-studio.html">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/css/main.css">
 </head>
-
 <body>
-    <!-- Bouton retour en haut -->
-    <div class="scroll-up-btn">
-        <i class="fas fa-angle-up"></i>
-    </div>
+<!--SPRITE:START-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5m0 0-5.5 5.5M12 12l5.5 5.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></symbol>
+  <symbol id="i-sitemap" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+</svg>
+<!--SPRITE:END-->
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <!-- Barre de navigation -->
-    <nav class="navbar sticky">
-        <div class="max-width">
-            <div class="logo"><a href="../index.html#home">Portfo<span>lio.</span></a></div>
-            <ul class="menu">
-                <li><a href="../index.html#home">Accueil</a></li>
-                <li><a href="../index.html#projects">Réalisations</a></li>
-                <li><a href="../index.html#about">À propos</a></li>
-                <li><a href="../index.html#services">Expertises</a></li>
-                <li><a href="../index.html#skills">Compétences</a></li>
-                <li><a href="../index.html#contact">Contact</a></li>
-                <li><a href="../DjiboHamidouCV.pdf" download="CV_Djibo_Hamidou.pdf" class="nav-cv-btn"><i class="fas fa-download"></i> CV</a></li>
-            </ul>
-            <div class="menu-btn">
-                <i class="fa-solid fa-bars"></i>
-            </div>
-        </div>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="topbar__home" href="../index.html"><img src="../assets/img/portrait-480.webp" width="32" height="32" alt="">Djibo Hamidou</a>
+    <nav class="topbar__nav" aria-label="Navigation principale">
+      <a href="../index.html#realisations">Réalisations</a>
+      <a href="../index.html#parcours">Parcours</a>
+      <a href="../index.html#contact">Contact</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passer au thème clair">
+        <span class="stack" aria-hidden="true"><svg class="icon moon"><use href="#i-moon"/></svg><svg class="icon sun"><use href="#i-sun"/></svg></span>
+      </button>
+      <a class="btn btn--primary" href="../DjiboHamidouCV.pdf" download="CV_Djibo_Hamidou.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>CV</a>
     </nav>
+  </div>
+</header>
 
-    <!-- En-tête du projet -->
-    <header class="project-hero">
-        <div class="max-width">
-            <a href="../index.html#projects" class="back-link"><i class="fas fa-arrow-left"></i> Retour aux réalisations</a>
-            <div class="project-badge">Intelligence Artificielle • Architecture RAG • 100 % Local-First</div>
-            <h1>Hermes RAG Studio</h1>
-            <p class="project-lead">
-                Application web full-stack d'assistant conversationnel et documentaire exécutée intégralement en local. Elle permet d'interagir avec un grand modèle de langage (LLM) ou d'interroger le contenu de documents PDF via une architecture <strong>Retrieval-Augmented Generation (RAG)</strong>, sans qu'aucune donnée ne quitte la machine.
-            </p>
-            <div class="project-meta">
-                <span><i class="fab fa-node-js"></i> Node.js 24.x & Express 4.21</span>
-                <span><i class="fas fa-link"></i> LangChain JS 0.3.x</span>
-                <span><i class="fas fa-microchip"></i> LM Studio (Hermes-3-Llama-3.2-3B)</span>
-                <span><i class="fas fa-database"></i> Ollama (nomic-embed-text • 768d)</span>
-            </div>
-            <div class="project-actions">
-                <a href="https://github.com/HamidouDjibo/langchain_js_app" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                    <i class="fab fa-github"></i> Voir le code sur GitHub
-                </a>
-                <a href="#architecture" class="btn-secondary">
-                    <i class="fas fa-sitemap"></i> Explorer l'architecture
-                </a>
-            </div>
-        </div>
-    </header>
+<main class="page" id="contenu" tabindex="-1">
+  <section class="page-hero">
+    <div>
+    <a class="back" href="../index.html#realisations"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Toutes les réalisations</a>
+    <h1>Hermes RAG Studio</h1>
+    <p class="tagline">Intelligence artificielle · Architecture RAG · 100 % local-first</p>
+    <p class="lead">Application web full stack d'assistant conversationnel et documentaire exécutée intégralement en local. Elle permet de dialoguer avec un grand modèle de langage (LLM) ou d'interroger le contenu de documents PDF via une architecture <strong>Retrieval-Augmented Generation (RAG)</strong>, sans qu'aucune donnée ne quitte la machine.</p>
+    <ul class="facts" aria-label="Stack technique">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Node.js 24.x &amp; Express 4.21</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>LangChain JS 0.3.x</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg>LM Studio · Hermes-3-Llama-3.2-3B</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg>Ollama · nomic-embed-text (768d)</li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://github.com/HamidouDjibo/langchain_js_app" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg>Voir le code sur GitHub</a>
+      <a class="btn btn--ghost" href="#architecture"><svg class="icon" aria-hidden="true"><use href="#i-sitemap"/></svg>Explorer l'architecture</a>
+    </div>
+    </div>
+    <figure class="page-hero__media">
+      <img src="../assets/img/projets/mode-rag.webp" srcset="../assets/img/projets/mode-rag-640.webp 640w, ../assets/img/projets/mode-rag.webp 1600w" sizes="(max-width: 860px) 100vw, 500px" width="1600" height="761" fetchpriority="high" decoding="async" alt="Hermes RAG Studio en mode RAG actif : PDF indexé, réponse ancrée et sources citées">
+      <figcaption>Mode RAG actif : réponse ancrée dans le PDF, sources citées</figcaption>
+    </figure>
+  </section>
 
-    <!-- Section Captures d'écran -->
-    <section class="project-screenshots">
-        <div class="max-width">
-            <h2 class="title">Aperçu de l'interface</h2>
-            <p class="section-intro">
-                Cliquez sur une capture pour l'agrandir. L'interface bascule automatiquement entre conversation libre et interrogation documentaire dès qu'un fichier PDF est importé.
-            </p>
-            <div class="screenshots-grid">
-                <figure class="screenshot-card">
-                    <div class="screenshot-frame">
-                        <img src="../portfolio-images/images/projets/mode-general.png" alt="Interface Hermes RAG Studio - Mode Général" class="zoomable-img">
-                        <span class="zoom-badge"><i class="fas fa-search-plus"></i> Agrandir</span>
-                    </div>
-                    <figcaption>
-                        <h3>Mode Général — Conversation libre</h3>
-                        <p>Interaction directe avec le modèle <strong>Hermes-3-Llama-3.2-3B</strong> via LM Studio lorsqu'aucun document n'est chargé, avec suivi de l'état des moteurs locaux dans la barre latérale.</p>
-                    </figcaption>
-                </figure>
+  <section class="block" aria-labelledby="t-apercu">
+    <h2 id="t-apercu">Aperçu de l'interface</h2>
+    <p class="intro-text">L'interface bascule automatiquement entre conversation libre et interrogation documentaire dès qu'un fichier PDF est importé. Cliquez sur une capture pour l'agrandir.</p>
+    <div class="shots">
+      <figure class="shot">
+        <button class="shot__btn" type="button" data-shot data-full="../assets/img/projets/mode-general.webp" data-caption="Mode Général : conversation libre avec Hermes-3-Llama-3.2-3B">
+          <img src="../assets/img/projets/mode-general-640.webp" srcset="../assets/img/projets/mode-general-640.webp 640w, ../assets/img/projets/mode-general.webp 1600w" sizes="(max-width: 860px) 100vw, 540px" width="640" height="302" loading="lazy" decoding="async" alt="Hermes RAG Studio en mode Général, conversation libre avec le modèle">
+          <span class="shot__zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg>Agrandir</span>
+        </button>
+        <figcaption>
+          <h3>Mode Général, conversation libre</h3>
+          <p>Interaction directe avec le modèle <strong>Hermes-3-Llama-3.2-3B</strong> via LM Studio lorsqu'aucun document n'est chargé, avec l'état des moteurs locaux dans la barre latérale.</p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <button class="shot__btn" type="button" data-shot data-full="../assets/img/projets/mode-rag.webp" data-caption="Mode RAG actif : réponses ancrées dans le PDF et sources citées">
+          <img src="../assets/img/projets/mode-rag-640.webp" srcset="../assets/img/projets/mode-rag-640.webp 640w, ../assets/img/projets/mode-rag.webp 1600w" sizes="(max-width: 860px) 100vw, 540px" width="640" height="305" loading="lazy" decoding="async" alt="Hermes RAG Studio en mode RAG actif, un PDF indexé et une réponse avec sources">
+          <span class="shot__zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg>Agrandir</span>
+        </button>
+        <figcaption>
+          <h3>Mode RAG actif, interrogation de PDF</h3>
+          <p>Indexation vectorielle automatique à l'import d'un PDF, réponses ancrées dans les passages pertinents et <strong>sources citées</strong> sous chaque réponse.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
 
-                <figure class="screenshot-card">
-                    <div class="screenshot-frame">
-                        <img src="../portfolio-images/images/projets/mode-rag.png" alt="Interface Hermes RAG Studio - Mode RAG Actif" class="zoomable-img">
-                        <span class="zoom-badge"><i class="fas fa-search-plus"></i> Agrandir</span>
-                    </div>
-                    <figcaption>
-                        <h3>Mode RAG Actif — Interrogation de PDF</h3>
-                        <p>Indexation vectorielle automatique à l'import d'un PDF, génération de réponses ancrées dans les passages pertinents et affichage des <strong>sources citées</strong> sous chaque réponse.</p>
-                    </figcaption>
-                </figure>
-            </div>
-        </div>
-    </section>
+  <section class="block" aria-labelledby="t-features">
+    <h2 id="t-features">Fonctionnalités clés</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>Confidentialité totale, zéro cloud</h3>
+        <p>Inférence LLM et calcul des embeddings exécutés en local via LM Studio et Ollama. Idéal pour l'analyse de documents sensibles.</p>
+      </div>
+      <div class="feature">
+        <h3>Bascule dynamique de pipeline</h3>
+        <p>Passage transparent entre le <strong>Mode Général</strong> (dialogue libre) et le <strong>Mode RAG actif</strong> dès l'import d'un document PDF.</p>
+      </div>
+      <div class="feature">
+        <h3>Ingestion PDF par glisser-déposer</h3>
+        <p>Extraction du texte brut, découpage en segments avec chevauchement (512 / 128 caractères), vectorisation 768d et indexation en mémoire vive.</p>
+      </div>
+      <div class="feature">
+        <h3>Interface Dark Workspace</h3>
+        <p>Tableau de bord réactif : état du pipeline en temps réel, stack active, extraits sources cités et suggestions de requêtes rapides.</p>
+      </div>
+    </div>
+  </section>
 
-    <!-- Section Fonctionnalités -->
-    <section class="project-features">
-        <div class="max-width">
-            <h2 class="title">Fonctionnalités clés</h2>
-            <div class="features-grid">
-                <div class="feature-item">
-                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
-                    <h3>Confidentialité totale (Zero-Cloud)</h3>
-                    <p>Exécution intégrale de l'inférence LLM et du calcul d'embeddings en local via LM Studio et Ollama. Idéal pour l'analyse de documents sensibles.</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon"><i class="fas fa-random"></i></div>
-                    <h3>Bascule dynamique de pipeline</h3>
-                    <p>Passage transparent entre le <strong>Mode Général</strong> (dialogue libre) et le <strong>Mode RAG Actif</strong> dès l'importation d'un document PDF.</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon"><i class="fas fa-file-pdf"></i></div>
-                    <h3>Ingestion PDF par glisser-déposer</h3>
-                    <p>Extraction du texte brut, découpage intelligent en segments avec chevauchement (512 / 128 caractères), vectorisation 768d et indexation en mémoire vive.</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon"><i class="fas fa-desktop"></i></div>
-                    <h3>Interface Dark Workspace</h3>
-                    <p>Tableau de bord réactif affichant l'état du pipeline en temps réel, la stack active, les extraits sources cités et des suggestions de requêtes rapides.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Architecture & Stack -->
-    <section class="project-arch" id="architecture">
-        <div class="max-width">
-            <h2 class="title">Architecture technique</h2>
-            <p class="section-intro">
-                Le système repose sur une séparation nette entre le client web (HTML5 / CSS3 / JS Vanilla), le serveur d'orchestration <strong>Express + LangChain JS</strong> (port 3000) et les deux moteurs d'IA locaux.
-            </p>
-
-            <div class="pipelines-grid">
-                <div class="pipeline-box">
-                    <h3><i class="fas fa-file-import"></i> 1. Pipeline d'Ingestion (RAG)</h3>
-                    <ol>
-                        <li><strong>PDFLoader :</strong> Extraction du texte brut depuis le fichier PDF importé (jusqu'à 50 Mo).</li>
-                        <li><strong>RecursiveCharacterTextSplitter :</strong> Découpage en segments de 512 caractères avec chevauchement de 128 caractères.</li>
-                        <li><strong>Ollama Embeddings :</strong> Vectorisation en 768 dimensions via <code>nomic-embed-text</code> (port <code>11434</code>).</li>
-                        <li><strong>MemoryVectorStore :</strong> Stockage et indexation vectorielle rapide en mémoire vive.</li>
-                    </ol>
-                </div>
-
-                <div class="pipeline-box">
-                    <h3><i class="fas fa-comments"></i> 2. Pipeline de Génération</h3>
-                    <ol>
-                        <li><strong>Similarity Search :</strong> Recherche sémantique des 3 passages (<em>Top-3 chunks</em>) les plus proches de la question.</li>
-                        <li><strong>Prompt Augmentation :</strong> Injection contrôlée du contexte documentaire dans le prompt système.</li>
-                        <li><strong>LM Studio API :</strong> Inférence locale via <code>hermes-3-llama-3.2-3b</code> (<code>Q4_K_M</code>) sur <code>localhost:1234/v1</code>.</li>
-                        <li><strong>Traçabilité :</strong> Restitution de la réponse accompagnée des extraits sources utilisés.</li>
-                    </ol>
-                </div>
-            </div>
-
-            <!-- Tableau des Endpoints API -->
-            <div class="api-table-wrapper">
-                <h3>Endpoints de l'API REST</h3>
-                <table class="api-table">
-                    <thead>
-                        <tr>
-                            <th>Méthode</th>
-                            <th>Endpoint</th>
-                            <th>Payload</th>
-                            <th>Rôle</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><span class="http-badge">POST</span></td>
-                            <td><code>/upload</code></td>
-                            <td><code>multipart/form-data</code> (<code>pdf</code>, max. 50 Mo)</td>
-                            <td>Extrait le texte du PDF, génère les vecteurs via Ollama et active le mode RAG.</td>
-                        </tr>
-                        <tr>
-                            <td><span class="http-badge">POST</span></td>
-                            <td><code>/chat</code></td>
-                            <td><code>JSON</code> <code>{ "question": "..." }</code></td>
-                            <td>Interroge le <code>MemoryVectorStore</code> (top-3) si un document est actif, sinon répond en mode Général.</td>
-                        </tr>
-                        <tr>
-                            <td><span class="http-badge">POST</span></td>
-                            <td><code>/reset</code></td>
-                            <td><code>JSON</code> <code>{ "deleteFiles": true }</code></td>
-                            <td>Réinitialise l'index vectoriel, supprime les PDF temporaires et revient au mode Général.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Pistes d'amélioration -->
-            <div class="roadmap-box">
-                <h3><i class="fas fa-road"></i> Perspectives d'évolution</h3>
-                <ul>
-                    <li>Migration vers les chaînes composables <strong>LCEL</strong> (<code>createStuffDocumentsChain</code>).</li>
-                    <li>Persistance des index vectoriels sur disque et interrogation multi-documents simultanée.</li>
-                    <li>Ajout d'une mémoire conversationnelle glissante pour conserver le contexte sur plusieurs échanges.</li>
-                </ul>
-            </div>
-
-            <div class="bottom-nav">
-                <a href="../index.html#projects" class="btn-primary"><i class="fas fa-arrow-left"></i> Toutes les réalisations</a>
-                <a href="../index.html#contact" class="btn-outline-dark">Discuter de ce projet</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Modale d'agrandissement des captures -->
-    <div id="img-lightbox" class="lightbox">
-        <span class="lightbox-close">&times;</span>
-        <img id="lightbox-img" src="" alt="Aperçu agrandi">
-        <p id="lightbox-caption"></p>
+  <section class="block" id="architecture" aria-labelledby="t-archi">
+    <h2 id="t-archi">Architecture technique</h2>
+    <p class="intro-text">Séparation nette entre le client web (HTML5, CSS3, JavaScript), le serveur d'orchestration <strong>Express + LangChain JS</strong> (port 3000) et les deux moteurs d'IA locaux.</p>
+    <div class="pipelines">
+      <div>
+        <h3>Pipeline d'ingestion</h3>
+        <ol class="pipeline">
+          <li><b>PDFLoader</b> : extraction du texte brut du PDF importé (jusqu'à 50 Mo).</li>
+          <li><b>RecursiveCharacterTextSplitter</b> : segments de 512 caractères, chevauchement de 128.</li>
+          <li><b>Ollama Embeddings</b> : vectorisation en 768 dimensions via <code>nomic-embed-text</code> (port <code>11434</code>).</li>
+          <li><b>MemoryVectorStore</b> : stockage et indexation vectorielle rapide en mémoire vive.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Pipeline de génération</h3>
+        <ol class="pipeline">
+          <li><b>Similarity Search</b> : recherche sémantique des 3 passages les plus proches de la question.</li>
+          <li><b>Prompt augmentation</b> : injection contrôlée du contexte documentaire dans le prompt système.</li>
+          <li><b>LM Studio API</b> : inférence locale via <code>hermes-3-llama-3.2-3b</code> (<code>Q4_K_M</code>) sur <code>localhost:1234/v1</code>.</li>
+          <li><b>Traçabilité</b> : réponse accompagnée des extraits sources utilisés.</li>
+        </ol>
+      </div>
     </div>
 
-    <!-- Pied de page -->
-    <footer>
-        <span>Créé par <a href="../index.html#home">Djibo Hamidou</a> | <span class="far fa-copyright"></span> 2026 Tous droits réservés.</span>
-    </footer>
+    <h3 class="table-title" id="t-api">Endpoints de l'API REST</h3>
+    <div class="table-wrap" role="region" aria-labelledby="t-api" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Méthode</th><th scope="col">Endpoint</th><th scope="col">Payload</th><th scope="col">Rôle</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method">POST</span></td><td><code>/upload</code></td><td><code>multipart/form-data</code> (<code>pdf</code>, max. 50 Mo)</td><td>Extrait le texte du PDF, génère les vecteurs via Ollama et active le mode RAG.</td></tr>
+          <tr><td><span class="method">POST</span></td><td><code>/chat</code></td><td><code>{ "question": "..." }</code></td><td>Interroge le <code>MemoryVectorStore</code> (top 3) si un document est actif, sinon répond en mode Général.</td></tr>
+          <tr><td><span class="method">POST</span></td><td><code>/reset</code></td><td><code>{ "deleteFiles": true }</code></td><td>Réinitialise l'index vectoriel, supprime les PDF temporaires et revient au mode Général.</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <script src="../script.js"></script>
-    <script>
-        // Zoom sur les captures d'écran
-        $(document).ready(function(){
-            $('.screenshot-frame').click(function(){
-                const img = $(this).find('img');
-                $('#lightbox-img').attr('src', img.attr('src'));
-                $('#lightbox-caption').text(img.attr('alt'));
-                $('#img-lightbox').fadeIn(200).css('display', 'flex');
-            });
+    <div class="roadmap">
+      <h3><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Perspectives d'évolution</h3>
+      <ul>
+        <li>Migration vers les chaînes composables <strong>LCEL</strong> (<code>createStuffDocumentsChain</code>).</li>
+        <li>Persistance des index vectoriels sur disque et interrogation multi-documents simultanée.</li>
+        <li>Mémoire conversationnelle glissante pour conserver le contexte sur plusieurs échanges.</li>
+      </ul>
+    </div>
+  </section>
 
-            $('.lightbox-close, #img-lightbox').click(function(e){
-                if(e.target !== $('#lightbox-img')[0]){
-                    $('#img-lightbox').fadeOut(200);
-                }
-            });
-        });
-    </script>
+  <nav class="next" aria-label="Autres réalisations">
+    <a href="../index.html#realisations"><small><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Retour</small><b>Toutes les réalisations</b></a>
+    <a href="gestion-riz.html"><small>Projet suivant<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></small><b>Gestion Riz, mini-ERP</b></a>
+  </nav>
+</main>
+
+<footer class="page-footer">
+  <p>© <span data-year>2026</span> Djibo Hamidou</p>
+  <p><a class="link" href="../index.html#contact">Discuter de ce projet</a></p>
+</footer>
+
+<dialog class="lightbox" aria-label="Capture agrandie">
+  <img src="../assets/img/projets/mode-general.webp" loading="lazy" decoding="async" alt="">
+  <div class="lightbox__bar">
+    <p class="lightbox__caption"></p>
+    <div class="lightbox__controls">
+      <button class="icon-btn" type="button" data-prev aria-label="Capture précédente"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+      <button class="icon-btn" type="button" data-next aria-label="Capture suivante"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+      <form method="dialog"><button class="icon-btn" type="submit" aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+    </div>
+  </div>
+</dialog>
+
+<script src="../assets/js/main.js" defer></script>
 </body>
-
 </html>
