@@ -1,370 +1,351 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Djibo Hamidou | Développeur Full Stack & Data Scientist</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/5be5f8dfbc.js" crossorigin="anonymous"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Djibo Hamidou · Data Scientist junior &amp; Développeur Full Stack</title>
+  <meta name="description" content="Portfolio de Djibo Hamidou, Data Scientist junior et Développeur Full Stack à Abidjan. Assistant RAG 100 % local, mini-ERP industriel, automatisation télécom. 1ère place nationale au Data Tour 2026.">
+  <meta name="author" content="Djibo Hamidou">
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Djibo Hamidou · Data Scientist junior &amp; Développeur Full Stack">
+  <meta property="og:description" content="Je conçois et livre des systèmes complets, du modèle de données à l'interface. En recherche d'un stage Data pour mon mémoire de Master.">
+  <meta property="og:image" content="https://hamidoudjibo.github.io/portfolio/assets/img/og-image.jpg">
+  <meta property="og:url" content="https://hamidoudjibo.github.io/portfolio/">
+  <link rel="canonical" href="https://hamidoudjibo.github.io/portfolio/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Djibo Hamidou",
+    "jobTitle": "Data Scientist junior et Développeur Full Stack",
+    "email": "mailto:djibo8526@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Abidjan", "addressCountry": "CI" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Université de Rennes" },
+      { "@type": "CollegeOrUniversity", "name": "Université Félix-Houphouët-Boigny" },
+      { "@type": "CollegeOrUniversity", "name": "Groupe HETEC" }
+    ],
+    "award": "1ère place nationale, Data Tour 2026",
+    "sameAs": ["https://www.linkedin.com/in/djibo-hamidou-05062b201/", "https://github.com/HamidouDjibo"]
+  }
+  </script>
 </head>
-
 <body>
-    <!-- Bouton retour en haut -->
-    <div class="scroll-up-btn">
-        <i class="fas fa-angle-up"></i>
+<!--SPRITE:START-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5m0 0-5.5 5.5M12 12l5.5 5.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></symbol>
+  <symbol id="i-sitemap" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+</svg>
+<!--SPRITE:END-->
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<div class="mobile-bar" aria-label="Accès rapide">
+  <a class="mobile-bar__name" href="#top">Djibo Hamidou</a>
+  <a class="btn btn--primary" href="DjiboHamidouCV.pdf" download="CV_Djibo_Hamidou.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>CV</a>
+</div>
+
+<div class="shell" id="top">
+  <header class="intro">
+    <div>
+      <img class="intro__avatar reveal" style="--i:0" src="assets/img/portrait-480.webp" srcset="assets/img/portrait-480.webp 480w, assets/img/portrait-960.webp 960w" sizes="84px" width="84" height="84" alt="Portrait de Djibo Hamidou">
+      <h1 class="intro__name reveal" style="--i:1">Djibo<br>Hamidou</h1>
+      <p class="intro__role reveal" style="--i:2">Data Scientist junior &amp; Développeur Full Stack</p>
+      <p class="intro__pitch reveal" style="--i:3">Je conçois et livre des systèmes complets, du modèle de données à l'interface. Basé à Abidjan, habitué aux équipes internationales.</p>
+      <p class="intro__status reveal" style="--i:4"><span class="status"><span class="status__dot" aria-hidden="true"></span>En recherche d'un stage Data pour mon mémoire de Master</span></p>
+      <div class="intro__actions reveal" style="--i:5">
+        <a class="btn btn--primary" href="DjiboHamidouCV.pdf" download="CV_Djibo_Hamidou.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Télécharger mon CV</a>
+        <a class="btn btn--ghost" href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Me contacter</a>
+      </div>
+
+      <nav class="toc reveal" style="--i:6" aria-label="Sections de la page">
+        <ol>
+          <li><a href="#a-propos">À propos</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+          <li><a href="#distinctions">Distinctions</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </nav>
     </div>
 
-    <!-- Barre de navigation -->
-    <nav class="navbar">
-        <div class="max-width">
-            <div class="logo"><a href="#home">Portfo<span>lio.</span></a></div>
-            <ul class="menu">
-                <li><a href="#home" class="menu-btn-link">Accueil</a></li>
-                <li><a href="#projects" class="menu-btn-link">Réalisations</a></li>
-                <li><a href="#about" class="menu-btn-link">À propos</a></li>
-                <li><a href="#services" class="menu-btn-link">Expertises</a></li>
-                <li><a href="#skills" class="menu-btn-link">Compétences</a></li>
-                <li><a href="#contact" class="menu-btn-link">Contact</a></li>
-                <li><a href="DjiboHamidouCV.pdf" download="CV_Djibo_Hamidou.pdf" class="nav-cv-btn"><i
-                            class="fas fa-download"></i> CV</a></li>
+    <div class="intro__foot reveal" style="--i:7">
+      <a class="icon-btn" href="https://github.com/HamidouDjibo" target="_blank" rel="noopener noreferrer" aria-label="GitHub (nouvel onglet)" title="GitHub"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/djibo-hamidou-05062b201/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (nouvel onglet)" title="LinkedIn"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      <a class="icon-btn" href="mailto:djibo8526@gmail.com" aria-label="Envoyer un email" title="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+      <span class="divider" aria-hidden="true"></span>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passer au thème clair">
+        <span class="stack" aria-hidden="true">
+          <svg class="icon moon"><use href="#i-moon"/></svg>
+          <svg class="icon sun"><use href="#i-sun"/></svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main class="content" id="contenu" tabindex="-1">
+
+    <section class="section" id="a-propos" aria-labelledby="t-apropos">
+      <h2 class="section__title" id="t-apropos">À propos</h2>
+      <div class="prose">
+        <p>Animé par une passion pour la tech, mon profil hybride de <strong>Développeur Full Stack</strong> et de <strong>Data Scientist junior</strong> témoigne de ma polyvalence. Mes expériences au sein d'équipes internationales, entre la Côte d'Ivoire, la Suisse et la Chine, ont renforcé mon adaptabilité et mon aisance opérationnelle en anglais.</p>
+        <p>Avant le code, il y a eu le terrain : comme <strong>Superviseur Réseau à l'AGNOC</strong> (Huawei), j'ai surveillé les infrastructures CORE et RAN et rédigé les rapports horaires de disponibilité. Cette rigueur opérationnelle, je la retrouve dans chaque application que je livre.</p>
+        <p>Actuellement en <strong>Master</strong> (Université de Rennes × Université Félix-Houphouët-Boigny) et lauréat de la <strong>1ère place nationale au Data Tour 2026</strong>, je recherche un stage en Data pour mon mémoire, et reste ouvert aux opportunités professionnelles et aux collaborations ambitieuses.</p>
+      </div>
+    </section>
+
+    <section class="section" id="realisations" aria-labelledby="t-real">
+      <h2 class="section__title" id="t-real">Réalisations</h2>
+      <ul class="projects">
+        <li class="project">
+          <div class="project__thumb">
+            <img src="assets/img/projets/mode-rag-640.webp" width="640" height="305" loading="lazy" decoding="async" alt="Interface de Hermes RAG Studio en mode RAG, avec un PDF indexé et une réponse sourcée">
+          </div>
+          <div>
+            <h3 class="project__title"><a href="projets/hermes-rag-studio.html">Hermes RAG Studio</a><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></h3>
+            <span class="project__kind">IA générative · Architecture RAG · 100 % local</span>
+            <p class="project__desc">Assistant conversationnel et documentaire qui interroge vos PDF via une architecture RAG (embeddings Ollama, LLM LM Studio), sans qu'aucune donnée ne quitte la machine.</p>
+            <ul class="chips" aria-label="Technologies">
+              <li>Node.js</li><li>Express</li><li>LangChain JS</li><li>Ollama</li><li>LM Studio</li>
             </ul>
-            <div class="menu-btn">
-                <i class="fa-solid fa-bars"></i>
+            <div class="project__links">
+              <a href="https://github.com/HamidouDjibo/langchain_js_app" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg>Code source<span class="sr-only"> de Hermes RAG Studio (nouvel onglet)</span></a>
             </div>
-        </div>
-    </nav>
+          </div>
+        </li>
 
-    <!-- Section Accueil -->
-    <section class="home" id="home">
-        <div class="max-width">
-            <div class="home-content">
-                <div class="text-1">Bonjour, je m'appelle</div>
-                <div class="text-2">DJIBO Hamidou</div>
-                <div class="text-3">Je suis <span class="typing">Développeur Full Stack</span></div>
-                <div class="home-buttons">
-                    <a href="DjiboHamidouCV.pdf" download="CV_Djibo_Hamidou.pdf"><i class="fas fa-download"></i>
-                        Télécharger mon CV</a>
-                    <a href="#projects" class="btn-outline">Voir mes projets</a>
-                </div>
+        <li class="project">
+          <div class="project__thumb">
+            <img src="assets/img/projets/dashboard-640.webp" width="640" height="306" loading="lazy" decoding="async" alt="Tableau de bord du mini-ERP Gestion Riz avec les niveaux de stock">
+          </div>
+          <div>
+            <h3 class="project__title"><a href="projets/gestion-riz.html">Gestion Riz, mini-ERP industriel</a><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></h3>
+            <span class="project__kind">Full Stack · Production et ventes · ETS R.R.</span>
+            <p class="project__desc">Application web de gestion intégrée pour une unité de retraitement de riz : rendements d'usinage, caisse B2B/B2C avec acomptes, journal d'audit des stocks et factures PDF A4.</p>
+            <ul class="chips" aria-label="Technologies">
+              <li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>Bootstrap 5</li>
+            </ul>
+            <div class="project__links">
+              <a href="https://github.com/HamidouDjibo/gestion-riz-app" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg>Code source<span class="sr-only"> de Gestion Riz (nouvel onglet)</span></a>
             </div>
-        </div>
+          </div>
+        </li>
+
+        <li class="project">
+          <div class="project__thumb">
+            <img src="assets/img/projets/interface-annotee-640.webp" width="640" height="520" loading="lazy" decoding="async" alt="Interface annotée de l'application DNS Generator">
+          </div>
+          <div>
+            <h3 class="project__title"><a href="projets/djibo-ns-generator.html">DNS Generator V2.0</a><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></h3>
+            <span class="project__kind">Automatisation télécom · Application desktop · AGNOC Huawei</span>
+            <p class="project__desc">Outil de bureau qui traite les alarmes réseau exportées d'Excel, identifie les sites partagés, calcule la priorité des incidents (P1/P2) et génère les notifications Network Status et OSS, conçu pour la filiale Sierra Leone de l'AGNOC.</p>
+            <ul class="chips" aria-label="Technologies">
+              <li>Python</li><li>Pandas</li><li>Tkinter</li><li>OpenPyXL</li><li>Regex</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="project project--text">
+          <div>
+            <h3 class="project__title">Resume Parser</h3>
+            <span class="project__kind">IA · NLP · Projet de fin de bootcamp GOMYCODE</span>
+            <p class="project__desc">Système d'extraction et de structuration automatique des informations de CV, par reconnaissance optique de caractères (OCR) et traitement du langage naturel.</p>
+            <ul class="chips" aria-label="Technologies">
+              <li>Python</li><li>spaCy</li><li>OCR</li><li>NLP</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
     </section>
 
-    <!-- Section Réalisations / Projets -->
-    <section class="projects" id="projects">
-        <div class="max-width">
-            <h2 class="title">Mes réalisations</h2>
-            <div class="proj-content">
-                <a href="projets/hermes-rag-studio.html" class="card card-link">
-                    <div class="box">
-                        <i class="fas fa-robot"></i>
-                        <div class="text">Hermes RAG Studio</div>
-                        <p>Assistant IA conversationnel et documentaire <strong>100 % local-first</strong>.
-                            Interrogation de PDF via architecture RAG (embeddings Ollama + LLM LM Studio) sans fuite de
-                            données vers le cloud.</p>
-                        <div class="tech-tags">
-                            <span>Node.js</span>
-                            <span>Express</span>
-                            <span>LangChain JS</span>
-                            <span>Ollama</span>
-                            <span>LM Studio</span>
-                        </div>
-                    </div>
-                    <div class="card-cta">Voir les détails <i class="fas fa-arrow-right"></i></div>
-                </a>
-
-                <div class="card">
-                    <div class="box">
-                        <i class="fas fa-file-alt"></i>
-                        <div class="text">Resume Parser (IA / NLP)</div>
-                        <p>Système automatisé d'extraction et de structuration d'informations de CV par reconnaissance
-                            optique de caractères (OCR) et traitement du langage naturel. Projet de fin de bootcamp Data
-                            Science.</p>
-                        <div class="tech-tags">
-                            <span>Python</span>
-                            <span>spaCy</span>
-                            <span>OCR</span>
-                            <span>NLP</span>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="projets/djibo-ns-generator.html" class="card card-link">
-                    <div class="box">
-                        <i class="fas fa-tower-cell"></i>
-                        <div class="text">DJIBO NS GENERATOR V2.0</div>
-                        <p>Application de bureau Python conçue pour automatiser le traitement des alarmes réseau Excel,
-                            identifier les sites partagés, calculer la priorité des incidents (P1/P2) et générer les
-                            notifications Network Status (NS) et OSS.</p>
-                        <div class="tech-tags">
-                            <span>Python</span>
-                            <span>Pandas</span>
-                            <span>Tkinter</span>
-                            <span>OpenPyXL</span>
-                            <span>Regex</span>
-                        </div>
-                    </div>
-                    <div class="card-cta">Voir les détails <i class="fas fa-arrow-right"></i></div>
-                </a>
-
-                <a href="projets/gestion-riz.html" class="card card-link">
-                    <div class="box">
-                        <i class="fas fa-industry"></i>
-                        <div class="text">Gestion Riz — Mini-ERP (ETS R.R.)</div>
-                        <p>Application web full-stack de gestion intégrée pour une unité de retraitement de riz : suivi
-                            des rendements d'usinage, caisse B2B/B2C avec acomptes, journal d'audit des stocks et
-                            facturation PDF A4.</p>
-                        <div class="tech-tags">
-                            <span>Python</span>
-                            <span>FastAPI</span>
-                            <span>SQLAlchemy</span>
-                            <span>Bootstrap 5</span>
-                            <span>PostgreSQL</span>
-                        </div>
-                    </div>
-                    <div class="card-cta">Voir les détails <i class="fas fa-arrow-right"></i></div>
-                </a>
-            </div>
-        </div>
-    </section>
-    <!-- Section À propos -->
-    <section class="about" id="about">
-        <div class="max-width">
-            <h2 class="title">À propos de moi</h2>
-            <div class="about-content">
-                <div class="column left">
-                    <div class="about-slider">
-                        <img src="portfolio-images/images/LaureatSeedsfortheFuture.png"
-                            alt="Djibo Hamidou - Lauréat Seeds for the Future" class="slide active">
-                        <img src="portfolio-images/images/laureat-dataTour.png" alt="Djibo Hamidou" class="slide">
-                        <div class="slider-dots">
-                            <span class="dot active" data-index="0"></span>
-                            <span class="dot" data-index="1"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="column right">
-                    <div class="text">Djibo Hamidou — <span class="typing-2">Développeur Full Stack</span></div>
-                    <p>
-                        Animé par une passion pour la tech, mon profil hybride de <strong>Développeur</strong> et
-                        <strong>Data-Scientist junior</strong> témoigne de ma polyvalence. Mes expériences au sein
-                        d'équipes internationales (notamment entre la Côte d'Ivoire, la Suisse et aussi la Chine) ont
-                        renforcé mon adaptabilité et mon aisance opérationnelle en anglais.
-                    </p>
-                    <p class="about-subtext">
-                        Actuellement en <strong>Master Data-Science</strong> (Université de Rennes × Université
-                        Félix-Houphouët-Boigny), je suis ouvert aux <strong>opportunités professionnelles</strong> et
-                        collaborations ambitieuses pour concevoir des solutions data et logicielles à fort impact.
-                    </p>
-                    <div class="about-highlights">
-                        <span><i class="fas fa-trophy"></i> 1ère place phase Nationale — Data Tour 2026</span>
-                        <span><i class="fas fa-graduation-cap"></i> Master Data-Science (Rennes × UFHB)</span>
-                        <span><i class="fas fa-id-card"></i> 25 ans • Permis B • Abidjan</span>
-                    </div>
-                    <a href="DjiboHamidouCV.pdf" download="CV_Djibo_Hamidou.pdf"><i class="fas fa-download"></i>
-                        Télécharger mon CV</a>
-                </div>
-            </div>
-        </div>
+    <section class="section" id="distinctions" aria-labelledby="t-dist">
+      <h2 class="section__title" id="t-dist">Distinctions</h2>
+      <div class="moments">
+        <figure class="moment moment--lead">
+          <img src="assets/img/data-tour-2026.webp" width="738" height="672" loading="lazy" decoding="async" alt="Djibo Hamidou reçoit le certificat d'excellence de l'équipe Outliers devant le classement affichant TOP 1">
+          <figcaption>
+            <strong><span class="sparkle-host" data-sparkle>1ère place, phase nationale</span></strong>
+            Data Tour 2026, Coupe d'Afrique des Nations en Science de Données (CANSD), avec l'équipe Outliers.
+            <span class="moment__score"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>Score 0.35700873 · Top 1</span>
+          </figcaption>
+        </figure>
+        <figure class="moment">
+          <img src="assets/img/seeds-for-the-future.webp" width="900" height="920" loading="lazy" decoding="async" alt="Djibo Hamidou tient son attestation de réussite du programme Seeds for the Future de Huawei" style="object-position: center 20%">
+          <figcaption><strong>Seeds for the Future</strong>Attestation de réussite du programme de Huawei.</figcaption>
+        </figure>
+        <figure class="moment">
+          <img src="assets/img/conference-hetec-2026.webp" width="1080" height="720" loading="lazy" decoding="async" alt="Djibo Hamidou prend la parole au micro lors d'une conférence, ordinateur portable sur les genoux">
+          <figcaption><strong>Conférence Cybersécurité &amp; IA</strong>Intervenant, Groupe HETEC, édition 2026.</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <!-- Section Expertises / Services -->
-    <section class="services" id="services">
-        <div class="max-width">
-            <h2 class="title">Mes expertises</h2>
-            <div class="serv-content">
-                <div class="card">
-                    <div class="box">
-                        <i class="fas fa-code"></i>
-                        <div class="text">Développement </div>
-                        <p>Conception, développement et maintenance de plateformes web robustes pour des
-                            organismes publics et privés.
-                        </p>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="box">
-                        <i class="fas fa-brain"></i>
-                        <div class="text">Data-Science & IA</div>
-                        <p>Extraction de données , analyse statistique sous
-                            <strong>Python</strong> et <strong>R</strong>, et visualisation décisionnelle via
-                            <strong>Power BI</strong> et <strong>Tableau</strong>.
-                        </p>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="box">
-                        <i class="fas fa-laptop-code"></i>
-                        <div class="text">IT Support</div>
-                        <p>Assistance technique, diagnostic logiciel et <strong>supervision réseau</strong>. Une double
-                            culture <strong>développement et infrastructure</strong> offrant une grande flexibilité
-                            opérationnelle face aux besoins informatiques.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="section" id="parcours" aria-labelledby="t-parcours">
+      <h2 class="section__title" id="t-parcours">Parcours</h2>
+      <ol class="timeline">
+        <li class="role">
+          <p class="role__date"><time datetime="2025-06">Juin 2025</time> – <time datetime="2026-06">juin 2026</time></p>
+          <div>
+            <h3 class="role__title">Développeur Full Stack</h3>
+            <p class="role__org">GROWING <span>(Côte d'Ivoire)</span> / PROACTIVE <span>(Suisse)</span></p>
+            <ul>
+              <li>Développement, maintenance et évolution de plateformes web pour des organismes gouvernementaux et des clients privés.</li>
+              <li>Conception et intégration de nouvelles fonctionnalités, livraisons dans le respect des délais, en environnement agile.</li>
+              <li>Suivi des plateformes et reporting régulier sur l'avancement des projets.</li>
+            </ul>
+            <ul class="chips" aria-label="Technologies">
+              <li>Angular</li><li>TypeScript</li><li>Grails</li><li>Docker</li><li>GitLab CI/CD</li>
+            </ul>
+          </div>
+        </li>
+        <li class="role">
+          <p class="role__date"><time datetime="2024-08">Août 2024</time> – <time datetime="2025-02">fév. 2025</time></p>
+          <div>
+            <h3 class="role__title">Superviseur Réseau</h3>
+            <p class="role__org">Africa Global Network Operation Center (AGNOC, Huawei) <span>· Abidjan</span></p>
+            <ul>
+              <li>Surveillance continue du réseau de pays étrangers et détection des alarmes CORE et RAN.</li>
+              <li>Coordination avec les équipes techniques pour la résolution des incidents, jusqu'au rétablissement des services.</li>
+              <li>Rapports horaires et quotidiens sur l'état et la disponibilité du réseau.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="subhead">Formation et certifications</h3>
+      <ul class="edu">
+        <li><span><b>Master Informatique, en cours</b>Université de Rennes (France) × Université Félix-Houphouët-Boigny (Côte d'Ivoire)</span><time datetime="2024">2024</time></li>
+        <li><span><b>Académie des développeurs</b>GROWING × PROACTIVE Swiss</span><time datetime="2025">2025</time></li>
+        <li><span><b>Bootcamp Data Science, certification Data Scientist</b>GOMYCODE</span><time>2024 – 2025</time></li>
+        <li><span><b>Licence Professionnelle Informatique</b>Groupe HETEC</span><time datetime="2024">2024</time></li>
+        <li><span><b class="award"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>Certificat d'excellence, 1ère place nationale</b>Data Tour 2026</span><time datetime="2026">2026</time></li>
+        <li><span><b class="award"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>Seeds for the Future</b>Huawei</span></li>
+      </ul>
+      <p class="resume-link"><a class="link" href="DjiboHamidouCV.pdf" download="CV_Djibo_Hamidou.pdf">Télécharger le CV complet (PDF)</a><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></p>
     </section>
 
-    <!-- Section Compétences & Parcours -->
-    <section class="skills" id="skills">
-        <div class="max-width">
-            <h2 class="title">Mes compétences</h2>
-            <div class="skills-content">
-                <div class="column left">
-                    <div class="text">Compétences techniques & parcours</div>
-                    <p>
-                        Mon parcours allie génie logiciel et science des données. En tant que <strong>Développeur Full
-                            Stack</strong> chez <em>GROWING (CIV) / PROACTIVE (Suisse)</em> (2025–2026), j'ai livré des
-                        applications web critiques en environnement agile. Auparavant, mon poste de <strong>Superviseur
-                            Réseau</strong> à l'<em>AGNOC (Huawei)</em> m'a forgé une solide rigueur opérationnelle sur
-                        les infrastructures CORE et RAN.
-                    </p>
-                    <div class="certif-list">
-                        <p><strong>Certifications & Formations clés :</strong></p>
-                        <ul>
-                            <li><i class="fas fa-award"></i> 1ère place nationale — Data Tour 2026</li>
-                            <li><i class="fas fa-certificate"></i> Certification Data Scientist — GOMYCODE</li>
-                            <li><i class="fas fa-certificate"></i> Seeds for the Future — Huawei</li>
-                            <li><i class="fas fa-university"></i> Académie des développeurs — GROWING × PROACTIVE Swiss
-                            </li>
-                        </ul>
-                    </div>
-                    <a href="#contact">Me contacter</a>
-                </div>
-                <div class="column right">
-                    <div class="bars">
-                        <div class="info">
-                            <span>Python & Data Science (Pandas, NumPy, spaCy, R)</span>
-                            <!-- <span>70%</span> -->
-                        </div>
-                        <div class="line python"></div>
-                    </div>
-                    <div class="bars">
-                        <div class="info">
-                            <span>Angular & TypeScript</span>
-                            <!-- <span>70%</span> -->
-                        </div>
-                        <div class="line angular"></div>
-                    </div>
-                    <div class="bars">
-                        <div class="info">
-                            <span>Grails (Backend Web & API)</span>
-                            <!-- <span>70%</span> -->
-                        </div>
-                        <div class="line grails"></div>
-                    </div>
-                    <div class="bars">
-                        <div class="info">
-                            <span>HTML5 / CSS3 / JavaScript</span>
-                            <!-- <span>70%</span> -->
-                        </div>
-                        <div class="line web"></div>
-                    </div>
-                    <div class="bars">
-                        <div class="info">
-                            <span>Bases de données (SQL, MySQL, MSSQL)</span>
-                            <!-- <span>70%</span> -->
-                        </div>
-                        <div class="line sql"></div>
-                    </div>
-                    <div class="bars">
-                        <div class="info">
-                            <span>DevOps & BI (Docker, GitLab CI/CD, Power BI)</span>
-                            <!-- <span>60%</span> -->
-                        </div>
-                        <div class="line devops"></div>
-                    </div>
-                </div>
-            </div>
+    <section class="section" id="competences" aria-labelledby="t-comp">
+      <h2 class="section__title" id="t-comp">Compétences</h2>
+      <dl class="skills">
+        <div class="skill">
+          <dt><b>Data Science &amp; IA</b><span>Extraction de données, analyse statistique, NLP et RAG, visualisation décisionnelle.</span></dt>
+          <dd><ul class="chips"><li>Python</li><li>R</li><li>Pandas</li><li>NumPy</li><li>spaCy</li><li>LangChain JS</li><li>Ollama</li><li>Power BI</li><li>Tableau</li></ul></dd>
         </div>
+        <div class="skill">
+          <dt><b>Développement web</b><span>Conception, développement et maintenance de plateformes web robustes pour des organismes publics et privés.</span></dt>
+          <dd><ul class="chips"><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>HTML / CSS</li><li>Grails</li><li>Node.js</li><li>FastAPI</li></ul></dd>
+        </div>
+        <div class="skill">
+          <dt><b>Bases de données</b><span>Modélisation, requêtes et ORM, du prototype SQLite à la production.</span></dt>
+          <dd><ul class="chips"><li>SQL</li><li>MySQL</li><li>MSSQL</li><li>PostgreSQL</li><li>SQLAlchemy</li></ul></dd>
+        </div>
+        <div class="skill">
+          <dt><b>DevOps</b><span>Conteneurisation, versionnement et intégration continue.</span></dt>
+          <dd><ul class="chips"><li>Docker</li><li>Git</li><li>GitLab CI/CD</li></ul></dd>
+        </div>
+        <div class="skill">
+          <dt><b>IT Support &amp; réseau</b><span>Assistance technique, diagnostic logiciel et supervision réseau : une double culture développement et infrastructure.</span></dt>
+          <dd><ul class="chips"><li>Supervision CORE / RAN</li><li>Gestion d'incidents</li><li>Reporting</li></ul></dd>
+        </div>
+        <div class="skill">
+          <dt><b>Langues &amp; atouts</b><span>Anglais opérationnel au quotidien avec des équipes internationales.</span></dt>
+          <dd><ul class="chips"><li>Français</li><li>Anglais</li><li>Permis B</li></ul></dd>
+        </div>
+      </dl>
     </section>
 
-    <!-- Section Contact -->
-    <section class="contact" id="contact">
-        <div class="max-width">
-            <h2 class="title">Me contacter</h2>
-            <div class="contact-content">
-                <div class="column left">
-                    <div class="text">Restons en contact</div>
-                    <p>Ouvert aux <strong>opportunités professionnelles</strong>, collaborations et projets ambitieux en
-                        <strong>Data-Science, Intelligence Artificielle ou en Informatique en général</strong>.
-                        N'hésitez pas à me contacter pour échanger autour de vos besoins.
-                    </p>
-                    <div class="icons">
-                        <div class="row">
-                            <i class="fas fa-user"></i>
-                            <div class="info">
-                                <div class="head">Nom</div>
-                                <div class="sub-title">Djibo Hamidou</div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div class="info">
-                                <div class="head">Localisation</div>
-                                <div class="sub-title">Plateau Dokui, Abidjan — Côte d'Ivoire</div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <i class="fas fa-phone"></i>
-                            <div class="info">
-                                <div class="head">Téléphone</div>
-                                <div class="sub-title">01 43 27 61 39 / 07 01 95 17 70</div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <i class="fas fa-envelope"></i>
-                            <div class="info">
-                                <div class="head">Email</div>
-                                <div class="sub-title">djibo8526@gmail.com</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/djibo-hamidou-05062b201/" target="_blank"
-                            rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://github.com/HamidouDjibo" target="_blank" rel="noopener noreferrer"
-                            aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="mailto:djibo8526@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="column right">
-                    <div class="text">M'envoyer un message</div>
-                    <form id="contact-form" action="mailto:djibo8526@gmail.com" method="post" enctype="text/plain">
-                        <div class="fields">
-                            <div class="field name">
-                                <input type="text" name="name" placeholder="Votre nom" required>
-                            </div>
-                            <div class="field email">
-                                <input type="email" name="email" placeholder="Votre email" required>
-                            </div>
-                        </div>
-                        <div class="field">
-                            <input type="text" name="subject" placeholder="Objet" required>
-                        </div>
-                        <div class="field textarea">
-                            <textarea name="message" cols="30" rows="10"
-                                placeholder="Décrivez votre projet ou opportunité..." required></textarea>
-                        </div>
-                        <div class="button">
-                            <button type="submit">Envoyer le message</button>
-                        </div>
-                        <p id="form-status" class="form-status"></p>
-                    </form>
-                </div>
-            </div>
+    <section class="section" id="contact" aria-labelledby="t-contact">
+      <h2 class="contact__lead" id="t-contact">Un stage, un projet,<br>une question&nbsp;?</h2>
+      <p class="contact__intro">Ouvert aux opportunités professionnelles, collaborations et projets ambitieux en Data Science, Intelligence Artificielle ou en informatique en général. Écrivez-moi pour échanger autour de vos besoins.</p>
+
+      <div class="copy-row">
+        <a class="btn btn--primary" href="mailto:djibo8526@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>djibo8526@gmail.com</a>
+        <button class="btn btn--ghost copy-btn" type="button" data-copy="djibo8526@gmail.com">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>Copier l'adresse</span>
+          <span class="copy-btn__toast" aria-hidden="true">Copié&nbsp;!</span>
+        </button>
+        <span class="sr-only" id="copy-live" aria-live="polite"></span>
+      </div>
+
+      <ul class="contact-details">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Téléphone</b><a class="link" href="tel:+2250143276139">01 43 27 61 39</a> / <a class="link" href="tel:+2250701951770">07 01 95 17 70</a></span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Localisation</b>Plateau Dokui, Abidjan, Côte d'Ivoire</span></li>
+        <li><svg class="icon icon--fill" aria-hidden="true"><use href="#i-linkedin"/></svg><span><b>LinkedIn</b><a class="link" href="https://www.linkedin.com/in/djibo-hamidou-05062b201/" target="_blank" rel="noopener noreferrer">djibo-hamidou</a></span></li>
+        <li><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg><span><b>GitHub</b><a class="link" href="https://github.com/HamidouDjibo" target="_blank" rel="noopener noreferrer">HamidouDjibo</a></span></li>
+      </ul>
+
+      <form class="form" id="contact-form" data-to="djibo8526@gmail.com" novalidate>
+        <h3>Écrire un message</h3>
+        <p>Le message s'ouvre dans votre messagerie, prêt à être envoyé.</p>
+        <div class="form__row">
+          <div class="field">
+            <label for="f-name">Nom</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <span class="field__error" id="e-name"></span>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+            <span class="field__error" id="e-email"></span>
+          </div>
         </div>
+        <div class="field">
+          <label for="f-subject">Objet <span style="color:var(--text-3);font-weight:400">(facultatif)</span></label>
+          <input id="f-subject" name="subject" type="text" placeholder="Stage Data, mission, collaboration…">
+        </div>
+        <div class="field">
+          <label for="f-message">Message</label>
+          <textarea id="f-message" name="message" required aria-describedby="e-message" placeholder="Décrivez votre projet ou votre opportunité…"></textarea>
+          <span class="field__error" id="e-message"></span>
+        </div>
+        <div class="form__foot">
+          <button class="btn btn--primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>Préparer l'email</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <footer class="site-footer">
+        <p>Conçu et développé par Djibo Hamidou, en HTML, CSS et JavaScript sans framework. © <span data-year>2026</span>.</p>
+      </footer>
     </section>
+  </main>
+</div>
 
-    <!-- Pied de page -->
-    <footer>
-        <span>Créé par <a href="#home">Djibo Hamidou</a> | <span class="far fa-copyright"></span> 2026 Tous droits
-            réservés.</span>
-    </footer>
-
-    <script src="script.js"></script>
+<script src="assets/js/main.js" defer></script>
 </body>
-
 </html>

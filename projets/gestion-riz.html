@@ -1,253 +1,214 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestion Riz — Mini-ERP (ETS R.R.) | Djibo Hamidou</title>
-    <link rel="stylesheet" href="../style.css">
-    <script src="https://kit.fontawesome.com/5be5f8dfbc.js" crossorigin="anonymous"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestion Riz, mini-ERP · Djibo Hamidou</title>
+  <meta name="description" content="Gestion Riz : mini-ERP full stack (FastAPI, SQLAlchemy, PostgreSQL) pour une unité de retraitement de riz. Production, caisse avec acomptes, audit des stocks et factures PDF. Projet de Djibo Hamidou.">
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:title" content="Gestion Riz, mini-ERP · Djibo Hamidou">
+  <meta property="og:description" content="Digitaliser toute la chaîne d'une rizerie, du riz brut à la facture.">
+  <meta property="og:image" content="https://hamidoudjibo.github.io/portfolio/assets/img/projets/dashboard.webp">
+  <link rel="canonical" href="https://hamidoudjibo.github.io/portfolio/projets/gestion-riz.html">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/css/main.css">
 </head>
-
 <body>
-    <!-- Bouton retour en haut -->
-    <div class="scroll-up-btn">
-        <i class="fas fa-angle-up"></i>
-    </div>
+<!--SPRITE:START-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5m0 0-5.5 5.5M12 12l5.5 5.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></symbol>
+  <symbol id="i-sitemap" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+</svg>
+<!--SPRITE:END-->
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <!-- Barre de navigation -->
-    <nav class="navbar sticky">
-        <div class="max-width">
-            <div class="logo"><a href="../index.html#home">Portfo<span>lio.</span></a></div>
-            <ul class="menu">
-                <li><a href="../index.html#home">Accueil</a></li>
-                <li><a href="../index.html#projects">Réalisations</a></li>
-                <li><a href="../index.html#about">À propos</a></li>
-                <li><a href="../index.html#services">Expertises</a></li>
-                <li><a href="../index.html#skills">Compétences</a></li>
-                <li><a href="../index.html#contact">Contact</a></li>
-                <li><a href="../DjiboHamidouCV.pdf" download="CV_Djibo_Hamidou.pdf" class="nav-cv-btn"><i class="fas fa-download"></i> CV</a></li>
-            </ul>
-            <div class="menu-btn">
-                <i class="fa-solid fa-bars"></i>
-            </div>
-        </div>
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="topbar__home" href="../index.html"><img src="../assets/img/portrait-480.webp" width="32" height="32" alt="">Djibo Hamidou</a>
+    <nav class="topbar__nav" aria-label="Navigation principale">
+      <a href="../index.html#realisations">Réalisations</a>
+      <a href="../index.html#parcours">Parcours</a>
+      <a href="../index.html#contact">Contact</a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passer au thème clair">
+        <span class="stack" aria-hidden="true"><svg class="icon moon"><use href="#i-moon"/></svg><svg class="icon sun"><use href="#i-sun"/></svg></span>
+      </button>
+      <a class="btn btn--primary" href="../DjiboHamidouCV.pdf" download="CV_Djibo_Hamidou.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>CV</a>
     </nav>
+  </div>
+</header>
 
-    <!-- En-tête du projet -->
-    <header class="project-hero">
-        <div class="max-width">
-            <a href="../index.html#projects" class="back-link"><i class="fas fa-arrow-left"></i> Retour aux réalisations</a>
-            <div class="project-badge">Full-Stack • Mini-ERP Industriel & Commercial • Python / FastAPI</div>
-            <h1>Gestion Riz — Mini-ERP (ETS R.R.)</h1>
-            <p class="project-lead">
-                Application web full-stack de gestion intégrée conçue pour une unité de retraitement et de commercialisation de riz (<strong>Établissement de Retraitement de Riz — ETS R.R.</strong>). Elle digitalise l'ensemble de la chaîne de valeur : de l'approvisionnement en riz brut et le suivi des rendements d'usinage jusqu'à la vente en gros/détail avec gestion des acomptes et génération de factures PDF.
-            </p>
-            <div class="project-meta">
-                <span><i class="fab fa-python"></i> Python 3.11+ & FastAPI</span>
-                <span><i class="fas fa-layer-group"></i> SQLAlchemy ORM & Pydantic</span>
-                <span><i class="fas fa-database"></i> SQLite & PostgreSQL</span>
-                <span><i class="fas fa-file-pdf"></i> Jinja2, Bootstrap 5 & html2pdf.js</span>
-            </div>
-            <div class="project-actions">
-                <a href="https://github.com/HamidouDjibo/gestion-riz-app" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                    <i class="fab fa-github"></i> Voir le code sur GitHub
-                </a>
-                <a href="#architecture" class="btn-secondary">
-                    <i class="fas fa-sitemap"></i> Explorer l'architecture
-                </a>
-            </div>
-        </div>
-    </header>
+<main class="page" id="contenu" tabindex="-1">
+  <section class="page-hero">
+    <div>
+    <a class="back" href="../index.html#realisations"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Toutes les réalisations</a>
+    <h1>Gestion Riz, mini-ERP</h1>
+    <p class="tagline">Full Stack · Mini-ERP industriel et commercial · Python / FastAPI</p>
+    <p class="lead">Application web full stack de gestion intégrée conçue pour une unité de retraitement et de commercialisation de riz (Établissement de Retraitement de Riz, ETS R.R.). Elle digitalise toute la chaîne de valeur : de l'approvisionnement en riz brut et du suivi des rendements d'usinage jusqu'à la vente en gros et au détail, avec gestion des acomptes et factures PDF.</p>
+    <ul class="facts" aria-label="Stack technique">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Python 3.11+ &amp; FastAPI</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>SQLAlchemy ORM &amp; Pydantic</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg>SQLite &amp; PostgreSQL</li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Jinja2, Bootstrap 5 &amp; html2pdf.js</li>
+    </ul>
+    <div class="actions">
+      <a class="btn btn--primary" href="https://github.com/HamidouDjibo/gestion-riz-app" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-github"/></svg>Voir le code sur GitHub</a>
+      <a class="btn btn--ghost" href="#architecture"><svg class="icon" aria-hidden="true"><use href="#i-sitemap"/></svg>Explorer l'architecture</a>
+    </div>
+    </div>
+    <figure class="page-hero__media">
+      <img src="../assets/img/projets/dashboard.webp" srcset="../assets/img/projets/dashboard-640.webp 640w, ../assets/img/projets/dashboard.webp 1600w" sizes="(max-width: 860px) 100vw, 500px" width="1600" height="765" fetchpriority="high" decoding="async" alt="Tableau de bord du mini-ERP Gestion Riz : stocks brut et fini, activité commerciale">
+      <figcaption>Tableau de bord : stocks et activité de l'usine</figcaption>
+    </figure>
+  </section>
 
-    <!-- Section Captures d'écran -->
-    <section class="project-screenshots">
-        <div class="max-width">
-            <h2 class="title">Aperçu de l'application</h2>
-            <p class="section-intro">
-                Cliquez sur une capture pour l'agrandir. L'interface couvre le pilotage global, la transformation industrielle, l'encaissement et l'édition de factures calibrées au format A4.
-            </p>
-            <div class="screenshots-grid">
-                <figure class="screenshot-card">
-                    <div class="screenshot-frame">
-                        <img src="../portfolio-images/images/projets/dashboard.png" alt="Gestion Riz - Tableau de Bord et Pilotage" class="zoomable-img">
-                        <span class="zoom-badge"><i class="fas fa-search-plus"></i> Agrandir</span>
-                    </div>
-                    <figcaption>
-                        <h3>Tableau de Bord & Pilotage</h3>
-                        <p>Vue synthétique des indicateurs clés de l'usine : niveaux de stocks brut et fini, suivi de l'activité commerciale et accès rapide aux modules métier.</p>
-                    </figcaption>
-                </figure>
+  <section class="block" aria-labelledby="t-apercu">
+    <h2 id="t-apercu">Aperçu de l'application</h2>
+    <p class="intro-text">Pilotage global, transformation industrielle, encaissement et factures calibrées au format A4. Cliquez sur une capture pour l'agrandir, puis naviguez avec les flèches du clavier.</p>
+    <div class="shots">
+      <figure class="shot">
+        <button class="shot__btn" type="button" data-shot data-full="../assets/img/projets/dashboard.webp" data-caption="Tableau de bord et pilotage de l'usine">
+          <img src="../assets/img/projets/dashboard-640.webp" srcset="../assets/img/projets/dashboard-640.webp 640w, ../assets/img/projets/dashboard.webp 1600w" sizes="(max-width: 860px) 100vw, 540px" width="640" height="306" loading="lazy" decoding="async" alt="Tableau de bord de Gestion Riz avec les stocks brut et fini">
+          <span class="shot__zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg>Agrandir</span>
+        </button>
+        <figcaption><h3>Tableau de bord et pilotage</h3><p>Indicateurs clés de l'usine : stocks brut et fini, activité commerciale et accès rapide aux modules métier.</p></figcaption>
+      </figure>
+      <figure class="shot">
+        <button class="shot__btn" type="button" data-shot data-full="../assets/img/projets/production.webp" data-caption="Production et usinage, calcul du rendement">
+          <img src="../assets/img/projets/production-640.webp" srcset="../assets/img/projets/production-640.webp 640w, ../assets/img/projets/production.webp 1600w" sizes="(max-width: 860px) 100vw, 540px" width="640" height="304" loading="lazy" decoding="async" alt="Écran de production de Gestion Riz, enregistrement d'un lot usiné">
+          <span class="shot__zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg>Agrandir</span>
+        </button>
+        <figcaption><h3>Production et usinage</h3><p>Lots de riz brut transformés en sacs finis, calcul automatique du taux de rendement et contrôles stricts de cohérence des stocks.</p></figcaption>
+      </figure>
+      <figure class="shot">
+        <button class="shot__btn" type="button" data-shot data-full="../assets/img/projets/caisse.webp" data-caption="Caisse et gestion des acomptes">
+          <img src="../assets/img/projets/caisse-640.webp" srcset="../assets/img/projets/caisse-640.webp 640w, ../assets/img/projets/caisse.webp 1600w" sizes="(max-width: 860px) 100vw, 540px" width="640" height="302" loading="lazy" decoding="async" alt="Écran de caisse de Gestion Riz avec saisie d'un acompte">
+          <span class="shot__zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg>Agrandir</span>
+        </button>
+        <figcaption><h3>Caisse et acomptes</h3><p>Vente B2B/B2C filtrée sur les stocks finis disponibles, prix unitaire négociable avec historisation et paiements partiels sécurisés.</p></figcaption>
+      </figure>
+      <figure class="shot">
+        <button class="shot__btn" type="button" data-shot data-full="../assets/img/projets/facture.webp" data-caption="Facture et reçu PDF au format A4">
+          <img src="../assets/img/projets/facture-640.webp" srcset="../assets/img/projets/facture-640.webp 640w, ../assets/img/projets/facture.webp 1600w" sizes="(max-width: 860px) 100vw, 540px" width="640" height="307" loading="lazy" decoding="async" alt="Facture A4 générée par Gestion Riz avec statut de paiement">
+          <span class="shot__zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"/></svg>Agrandir</span>
+        </button>
+        <figcaption><h3>Facturation et reçu PDF A4</h3><p>Reçus prêts à imprimer ou exporter via html2pdf.js, avec statuts (Payé, Acompte versé, Non payé) et zones de signature.</p></figcaption>
+      </figure>
+    </div>
+  </section>
 
-                <figure class="screenshot-card">
-                    <div class="screenshot-frame">
-                        <img src="../portfolio-images/images/projets/production.png" alt="Gestion Riz - Module Production et Usinage" class="zoomable-img">
-                        <span class="zoom-badge"><i class="fas fa-search-plus"></i> Agrandir</span>
-                    </div>
-                    <figcaption>
-                        <h3>Production & Usinage</h3>
-                        <p>Enregistrement des lots de riz brut transformés en sacs finis avec calcul automatique du <strong>taux de rendement industriel</strong> et contrôles stricts de cohérence des stocks.</p>
-                    </figcaption>
-                </figure>
+  <section class="block" aria-labelledby="t-features">
+    <h2 id="t-features">Fonctionnalités clés</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>Production et usinage</h3>
+        <p>Transformation matière première → produit fini avec calcul du rendement en temps réel, double validation front/back et annulation atomique protégée si le lot fini est déjà vendu.</p>
+      </div>
+      <div class="feature">
+        <h3>Caisse et ventes B2B/B2C</h3>
+        <p>Seuls les produits à l'état FINI en stock sont proposés, prix unitaire négocié à la volée et historisé sur la facture, acomptes contrôlés face au total TTC.</p>
+      </div>
+      <div class="feature">
+        <h3>Facturation et export PDF A4</h3>
+        <p>Reçus professionnels calibrés pour l'impression A4 et l'export PDF, statuts de règlement dynamiques, récapitulatif des versements et mentions légales.</p>
+      </div>
+      <div class="feature">
+        <h3>Traçabilité et journal d'audit</h3>
+        <p>Chaque entrée, vente, usinage ou annulation alimente un journal horodaté (<code>MouvementStock</code>) : stock avant et après, utilisateur connecté.</p>
+      </div>
+    </div>
+  </section>
 
-                <figure class="screenshot-card">
-                    <div class="screenshot-frame">
-                        <img src="../portfolio-images/images/projets/caisse.png" alt="Gestion Riz - Caisse et Gestion des Acomptes" class="zoomable-img">
-                        <span class="zoom-badge"><i class="fas fa-search-plus"></i> Agrandir</span>
-                    </div>
-                    <figcaption>
-                        <h3>Caisse & Gestion des Acomptes</h3>
-                        <p>Vente B2B/B2C filtrée sur les stocks finis disponibles, ajustement négociable du prix unitaire avec historisation et calcul sécurisé des paiements partiels.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="screenshot-card">
-                    <div class="screenshot-frame">
-                        <img src="../portfolio-images/images/projets/facture.png" alt="Gestion Riz - Facturation et Reçu PDF Format A4" class="zoomable-img">
-                        <span class="zoom-badge"><i class="fas fa-search-plus"></i> Agrandir</span>
-                    </div>
-                    <figcaption>
-                        <h3>Facturation & Reçu PDF (Format A4)</h3>
-                        <p>Édition de reçus prêts à imprimer ou exporter en PDF via <strong>html2pdf.js</strong>, intégrant les badges de statut (<em>Payé</em>, <em>Acompte versé</em>, <em>Non Payé</em>) et zones de signature.</p>
-                    </figcaption>
-                </figure>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Fonctionnalités -->
-    <section class="project-features">
-        <div class="max-width">
-            <h2 class="title">Fonctionnalités clés</h2>
-            <div class="features-grid">
-                <div class="feature-item">
-                    <div class="feature-icon"><i class="fas fa-cogs"></i></div>
-                    <h3>Module de Production & Usinage</h3>
-                    <p>Transformation matière première → produit fini avec calcul en temps réel du rendement industriel, double validation front/back et annulation atomique protégée si le lot fini est déjà vendu.</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon"><i class="fas fa-cash-register"></i></div>
-                    <h3>Caisse & Ventes B2B/B2C</h3>
-                    <p>Exposition exclusive des produits à l'état <code>FINI</code> en stock, négociation du prix unitaire à la volée avec historisation sur facture et sécurisation des acomptes face au Total TTC.</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon"><i class="fas fa-file-invoice"></i></div>
-                    <h3>Facturation & Export PDF A4</h3>
-                    <p>Génération de reçus professionnels calibrés pour l'impression A4 et l'export PDF direct, avec statuts dynamiques de règlement, récapitulatif des versements et mentions légales.</p>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon"><i class="fas fa-history"></i></div>
-                    <h3>Traçabilité & Journal d'Audit</h3>
-                    <p>Chaque entrée, vente, usinage ou annulation alimente un journal horodaté (<code>MouvementStock</code>) consignant le stock avant/après mouvement et l'utilisateur connecté.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section Architecture & Modèles -->
-    <section class="project-arch" id="architecture">
-        <div class="max-width">
-            <h2 class="title">Architecture technique</h2>
-            <p class="section-intro">
-                L'application repose sur une architecture modulaire <strong>FastAPI + SQLAlchemy</strong> séparant le routage métier, la validation Pydantic, la logique de traçabilité et les vues serveur Jinja2.
-            </p>
-
-            <div class="pipelines-grid">
-                <div class="pipeline-box">
-                    <h3><i class="fas fa-folder-tree"></i> 1. Structuration Modulaire</h3>
-                    <ol>
-                        <li><strong>Routers Métier :</strong> Contrôleurs dédiés (<code>auth</code>, <code>clients</code>, <code>produits</code>, <code>production</code>, <code>commandes</code>).</li>
-                        <li><strong>Validation & Sécurité :</strong> Schémas <code>Pydantic</code> pour le contrôle des entrées et sessions authentifiées via <code>Starlette Sessions</code>.</li>
-                        <li><strong>Services Partagés :</strong> Centralisation des écritures atomiques et de la journalisation dans <code>services.py</code>.</li>
-                        <li><strong>Rendu Front-End :</strong> Templates <code>Jinja2</code> réactifs stylisés avec <code>Bootstrap 5</code> et export client <code>html2pdf.js</code>.</li>
-                    </ol>
-                </div>
-
-                <div class="pipeline-box">
-                    <h3><i class="fas fa-cloud-upload-alt"></i> 2. Persistance & Déploiement Cloud</h3>
-                    <ol>
-                        <li><strong>Bascule Automatique DB :</strong> Détection dynamique de <code>DATABASE_URL</code> dans <code>database.py</code>.</li>
-                        <li><strong>Mode Local / Léger :</strong> Initialisation automatique du répertoire <code>./data</code> et des tables <code>SQLite</code> en l'absence d'URL distante.</li>
-                        <li><strong>Mode Production :</strong> Bascule transparente vers <code>PostgreSQL</code> (<code>postgresql+psycopg2</code>) pour l'hébergement cloud.</li>
-                        <li><strong>CI/CD Render :</strong> Déploiement continu connecté à GitHub via serveur ASGI <code>Uvicorn</code>.</li>
-                    </ol>
-                </div>
-            </div>
-
-            <!-- Tableau des Modèles Relationnels -->
-            <div class="api-table-wrapper">
-                <h3>Modèles de données principaux (SQLAlchemy)</h3>
-                <table class="api-table">
-                    <thead>
-                        <tr>
-                            <th>Entité</th>
-                            <th>Couche / Fichier</th>
-                            <th>Responsabilité métier</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><span class="http-badge">Produit</span></td>
-                            <td><code>app/models.py</code></td>
-                            <td>Distinction des états (<code>BRUT</code> / <code>FINI</code>), suivi des quantités disponibles et tarifs de référence.</td>
-                        </tr>
-                        <tr>
-                            <td><span class="http-badge">Transformation</span></td>
-                            <td><code>app/models.py</code></td>
-                            <td>Enregistrement des opérations d'usinage, calcul du taux de rendement et gestion des annulations atomiques.</td>
-                        </tr>
-                        <tr>
-                            <td><span class="http-badge">Client & Commande</span></td>
-                            <td><code>app/models.py</code></td>
-                            <td>Gestion du portefeuille B2B/B2C, prix unitaires historisés, suivi des acomptes et génération des factures A4.</td>
-                        </tr>
-                        <tr>
-                            <td><span class="http-badge">MouvementStock</span></td>
-                            <td><code>app/services.py</code></td>
-                            <td>Journal d'audit horodaté enregistrant le stock avant/après chaque opération et l'utilisateur responsable.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="bottom-nav">
-                <a href="../index.html#projects" class="btn-primary"><i class="fas fa-arrow-left"></i> Toutes les réalisations</a>
-                <a href="../index.html#contact" class="btn-outline-dark">Discuter de ce projet</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Modale d'agrandissement des captures -->
-    <div id="img-lightbox" class="lightbox">
-        <span class="lightbox-close">&times;</span>
-        <img id="lightbox-img" src="" alt="Aperçu agrandi">
-        <p id="lightbox-caption"></p>
+  <section class="block" id="architecture" aria-labelledby="t-archi">
+    <h2 id="t-archi">Architecture technique</h2>
+    <p class="intro-text">Architecture modulaire FastAPI + SQLAlchemy qui sépare le routage métier, la validation Pydantic, la logique de traçabilité et les vues serveur Jinja2.</p>
+    <div class="pipelines">
+      <div>
+        <h3>Structuration modulaire</h3>
+        <ol class="pipeline">
+          <li><b>Routers métier</b> : contrôleurs dédiés (auth, clients, produits, production, commandes).</li>
+          <li><b>Validation et sécurité</b> : schémas Pydantic et sessions authentifiées via Starlette Sessions.</li>
+          <li><b>Services partagés</b> : écritures atomiques et journalisation centralisées dans <code>services.py</code>.</li>
+          <li><b>Rendu front-end</b> : templates Jinja2 avec Bootstrap 5 et export client html2pdf.js.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Persistance et déploiement</h3>
+        <ol class="pipeline">
+          <li><b>Bascule automatique de base</b> : détection de <code>DATABASE_URL</code> dans <code>database.py</code>.</li>
+          <li><b>Mode local</b> : création automatique de <code>./data</code> et des tables SQLite sans URL distante.</li>
+          <li><b>Mode production</b> : bascule vers PostgreSQL (<code>postgresql+psycopg2</code>) pour l'hébergement cloud.</li>
+          <li><b>CI/CD Render</b> : déploiement continu depuis GitHub, serveur ASGI Uvicorn.</li>
+        </ol>
+      </div>
     </div>
 
-    <!-- Pied de page -->
-    <footer>
-        <span>Créé par <a href="../index.html#home">Djibo Hamidou</a> | <span class="far fa-copyright"></span> 2026 Tous droits réservés.</span>
-    </footer>
+    <h3 class="table-title" id="t-modeles">Modèles de données principaux</h3>
+    <div class="table-wrap" role="region" aria-labelledby="t-modeles" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Entité</th><th scope="col">Fichier</th><th scope="col">Responsabilité métier</th></tr></thead>
+        <tbody>
+          <tr><td>Produit</td><td><code>app/models.py</code></td><td>États BRUT / FINI, quantités disponibles et tarifs de référence.</td></tr>
+          <tr><td>Transformation</td><td><code>app/models.py</code></td><td>Opérations d'usinage, taux de rendement et annulations atomiques.</td></tr>
+          <tr><td>Client &amp; Commande</td><td><code>app/models.py</code></td><td>Portefeuille B2B/B2C, prix unitaires historisés, acomptes et factures A4.</td></tr>
+          <tr><td>MouvementStock</td><td><code>app/services.py</code></td><td>Journal d'audit horodaté : stock avant/après chaque opération et utilisateur responsable.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-    <script src="../script.js"></script>
-    <script>
-        // Zoom sur les captures d'écran
-        $(document).ready(function(){
-            $('.screenshot-frame').click(function(){
-                const img = $(this).find('img');
-                $('#lightbox-img').attr('src', img.attr('src'));
-                $('#lightbox-caption').text(img.attr('alt'));
-                $('#img-lightbox').fadeIn(200).css('display', 'flex');
-            });
+  <nav class="next" aria-label="Autres réalisations">
+    <a href="hermes-rag-studio.html"><small><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Projet précédent</small><b>Hermes RAG Studio</b></a>
+    <a href="djibo-ns-generator.html"><small>Projet suivant<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></small><b>DNS Generator V2.0</b></a>
+  </nav>
+</main>
 
-            $('.lightbox-close, #img-lightbox').click(function(e){
-                if(e.target !== $('#lightbox-img')[0]){
-                    $('#img-lightbox').fadeOut(200);
-                }
-            });
-        });
-    </script>
+<footer class="page-footer">
+  <p>© <span data-year>2026</span> Djibo Hamidou</p>
+  <p><a class="link" href="../index.html#contact">Discuter de ce projet</a></p>
+</footer>
+
+<dialog class="lightbox" aria-label="Capture agrandie">
+  <img src="../assets/img/projets/dashboard.webp" loading="lazy" decoding="async" alt="">
+  <div class="lightbox__bar">
+    <p class="lightbox__caption"></p>
+    <div class="lightbox__controls">
+      <button class="icon-btn" type="button" data-prev aria-label="Capture précédente"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+      <button class="icon-btn" type="button" data-next aria-label="Capture suivante"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+      <form method="dialog"><button class="icon-btn" type="submit" aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+    </div>
+  </div>
+</dialog>
+
+<script src="../assets/js/main.js" defer></script>
 </body>
-
 </html>
